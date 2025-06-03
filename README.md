@@ -1,4 +1,4 @@
-# My_First_Work
+# Exploratory Data Analysis with Titanic Dataset
 This repository contains Python code for preprocessing and analyzing two datasets: the Application Train dataset and the Titanic dataset.
 
 ### Data Preprocessing and Analysis in Python

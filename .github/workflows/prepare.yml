@@ -1,0 +1,47 @@
+name: Check both feature matrices and report summaries
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v test_preprocess
+      - name: Prepare both CSVs and verify the report
+        run: |
+          python preprocess.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          expected = json.loads(Path("example_summary.json").read_text())
+          measured = json.loads(Path("reports/summary.json").read_text())
+          assert set(measured) == set(expected)
+          for dataset, reference in expected.items():
+              actual = measured[dataset]
+              for key in ("rows", "train", "validation", "features", "age_observations",
+                          "mean_age_years", "employment_days_unknown", "survival_fraction"):
+                  if key in reference:
+                      assert actual[key] == reference[key], (dataset, key)
+              assert Path("reports", dataset + ".png").stat().st_size > 0
+          print("Both diagnostic plots and the recorded dataset summaries passed.")
+          PY

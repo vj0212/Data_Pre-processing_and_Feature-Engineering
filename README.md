@@ -33,3 +33,5 @@ python preprocess.py
 Open `reports/summary.json` and the two PNG plots under `reports/`. Each plot shows observed ages, the training sample and the same sample after excluding flagged observations for comparison. The fitted normal curve is a visual reference. Use `--no-plots` for a text-only run or `--output PATH` to change the report directory.
 
 The [original command](Data_Preprocessing_and_feature_engineering-Phase_1.py) runs the same analysis. The [tests](test_preprocess.py) cover target exclusion, sentinel handling, unseen categories and raw-scale summaries. Exact outlier counts may vary by library version.
+
+[Automated checks](.github/workflows/prepare.yml) also run the complete analysis, compare the main counts and age summaries with the saved example, and verify that both plots are created.

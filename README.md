@@ -1,52 +1,35 @@
-# Exploratory Data Analysis with Titanic Dataset
-This repository contains Python code for preprocessing and analyzing two datasets: the Application Train dataset and the Titanic dataset.
+# Preparing tabular data | Two datasets, two scales
 
-### Data Preprocessing and Analysis in Python
+**What goes wrong if we standardise everything first?** A scaled age loses its unit. Averaging a centred survival label can even make the survival rate look close to zero. This exercise keeps descriptive statistics in their original units and prepares separate numerical matrices for modelling.
 
-#### Steps and Techniques Used:
+[Analysis code](preprocess.py) · [Example output](example_summary.json) · [Tests](test_preprocess.py)
 
-1. **Data Loading and Exploration:**
-   - Loaded datasets from CSV files into Pandas DataFrames.
-   - Examined basic information and summary statistics of both datasets.
+## What the files contain
 
-2. **Handling Missing Values:**
-   - Separated numeric and categorical columns.
-   - Imputed missing numeric values using median strategy.
-   - Imputed missing categorical values using most frequent strategy.
+| Bundled data | Rows | Training / validation | Output columns | Mean observed age |
+| --- | ---: | ---: | ---: | ---: |
+| [Titanic](titanic.csv) | 891 | 712 / 179 | 10 | 29.70 years |
+| [Credit applications](application_train.csv) | 29,999 | 23,999 / 6,000 | 242 | 43.91 years |
 
-3. **Encoding Categorical Variables:**
-   - Applied one-hot encoding to categorical columns.
+Age is available for 714 passengers. **342 of 891 survived (38.38%)**. For applications, age is estimated from negative days since birth. The value 365243 appears in 5,423 employment records. Treating it as a real duration produces an implausible thousand-year interval, so the code marks it missing and adds an indicator.
 
-4. **Standardization:**
-   - Standardized the data using `StandardScaler` to ensure each feature contributes equally.
+## How the transformation works
 
-5. **Outlier Detection and Removal:**
-   - Detected outliers using Local Outlier Factor (LOF) on standardized data.
-   - Removed outliers identified by LOF.
+1. Set aside the outcome and remove identifiers. Drop passenger names, tickets and cabin codes to keep the example focused on transferable features.
+2. Make a stratified 80/20 split with seed 42. Fit median imputation, standardisation, categorical imputation and one-hot encoding **only on training rows**. An unseen category maps to zeros in its block.
+3. Check that the two matrices have the same width and contain finite values. Explore unusual records with Local Outlier Factor on at most 2,000 training rows. Flags affect the comparison plot only. All observations remain available.
+4. Inspect the leading singular values and the strongest distinct numeric correlations. Compare recorded sex and survival in the full passenger table with a chi-square test. This describes an association within that dataset.
 
-6. **Dimensionality Reduction:**
-   - Applied Singular Value Decomposition (SVD) to reduce dimensionality and extract significant features.
+## Run locally
 
-7. **Probability Distributions:**
-   - Visualized and fitted probability distributions, such as the normal distribution, to key variables.
+Use Python 3.12 in a fresh environment. Both CSV files are already present. No database or external data download is required.
 
-8. **Hypothesis Testing:**
-   - Conducted hypothesis testing (e.g., chi-square test) to analyze relationships between categorical variables.
+```bash
+python -m pip install -r requirements.txt
+python -m unittest -v
+python preprocess.py
+```
 
-9. **Additional Analysis:**
-   - Compared mean ages and survival rates across datasets.
-   - Explored correlations between features within each dataset.
+Open `reports/summary.json` and the two PNG plots under `reports/`. Each plot shows observed ages, the training sample and the same sample after excluding flagged observations for comparison. The fitted normal curve is a visual reference. Use `--no-plots` for a text-only run or `--output PATH` to change the report directory.
 
-#### Visualizations and Results:
-
-- **Boxplots:** Visualized data distributions and outliers before and after preprocessing.
-- **Histograms:** Examined distributions of key variables with fitted probability distributions.
-- **Correlation Analysis:** Identified significant correlations within datasets.
-
-#### Conclusion:
-
-This repository provides a comprehensive example of data preprocessing techniques, exploratory analysis, and statistical testing using Python libraries such as Pandas, NumPy, Matplotlib, Seaborn, and Scikit-learn. It serves as a useful reference for handling real-world datasets, ensuring data quality, and deriving meaningful insights through systematic analysis.
-
-For further details and the complete code, please refer to the Python scripts in this repository.
-
-
+The [original command](Data_Preprocessing_and_feature_engineering-Phase_1.py) runs the same analysis. The [tests](test_preprocess.py) cover target exclusion, sentinel handling, unseen categories and raw-scale summaries. Exact outlier counts may vary by library version.

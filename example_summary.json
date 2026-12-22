@@ -1,0 +1,95 @@
+{
+  "titanic": {
+    "rows": 891,
+    "train": 712,
+    "validation": 179,
+    "features": 10,
+    "age_observations": 714,
+    "mean_age_years": 29.699,
+    "diagnostic_sample": 712,
+    "lof_flags": 108,
+    "first_singular_values": [
+      35.284,
+      33.973,
+      29.294,
+      23.136,
+      20.956
+    ],
+    "numeric_correlations": [
+      [
+        "Pclass",
+        "Fare",
+        -0.5565
+      ],
+      [
+        "SibSp",
+        "Parch",
+        0.3923
+      ],
+      [
+        "Pclass",
+        "Age",
+        -0.3206
+      ],
+      [
+        "Age",
+        "SibSp",
+        -0.2383
+      ],
+      [
+        "Parch",
+        "Fare",
+        0.1772
+      ]
+    ],
+    "survival_fraction": 0.3838383838383838,
+    "chi_square": 260.71702016732104,
+    "p_value": 1.1973570627755645e-58,
+    "degrees_of_freedom": 1
+  },
+  "applications": {
+    "rows": 29999,
+    "train": 23999,
+    "validation": 6000,
+    "features": 242,
+    "age_observations": 29999,
+    "mean_age_years": 43.913,
+    "diagnostic_sample": 2000,
+    "lof_flags": 134,
+    "first_singular_values": [
+      202.596,
+      137.1,
+      104.242,
+      97.698,
+      92.448
+    ],
+    "numeric_correlations": [
+      [
+        "FLAG_EMP_PHONE",
+        "employment_days_unknown",
+        -1.0
+      ],
+      [
+        "NONLIVINGAPARTMENTS_AVG",
+        "NONLIVINGAPARTMENTS_MEDI",
+        0.9999
+      ],
+      [
+        "YEARS_BEGINEXPLUATATION_AVG",
+        "YEARS_BEGINEXPLUATATION_MEDI",
+        0.9999
+      ],
+      [
+        "YEARS_BEGINEXPLUATATION_AVG",
+        "YEARS_BEGINEXPLUATATION_MODE",
+        0.9991
+      ],
+      [
+        "YEARS_BEGINEXPLUATATION_MODE",
+        "YEARS_BEGINEXPLUATATION_MEDI",
+        0.9989
+      ]
+    ],
+    "employment_days_unknown": 5423
+  }
+}
